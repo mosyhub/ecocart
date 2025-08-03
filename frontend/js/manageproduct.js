@@ -1,4 +1,21 @@
 $(document).ready(function () {
+    // ✅ Admin authentication check
+    const authToken = sessionStorage.getItem('authToken');
+    const roleId = parseInt(sessionStorage.getItem('roleId'));
+
+    if (!authToken || roleId !== 1) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Access Denied',
+            text: 'Admin privileges required.',
+            showConfirmButton: false,
+            timer: 2000
+        }).then(() => {
+            window.location.href = 'loginregister.html';
+        });
+        return;
+    }
+    
     const url = 'http://localhost:4000/'
 
     $('#ptable').DataTable({

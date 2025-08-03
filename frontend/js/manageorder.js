@@ -1,11 +1,24 @@
 $(document).ready(function() {
-  // Check admin authentication
-  const adminToken = sessionStorage.getItem('adminToken');
-  if (!adminToken) {
-    window.location.href = 'loginregister.html';
+  // Admin-only access check
+  const authToken = sessionStorage.getItem('authToken');
+  const roleId = parseInt(sessionStorage.getItem('roleId'));
+  const userId = sessionStorage.getItem('userId');
+
+  if (!authToken || roleId !== 1) {
+    Swal.fire({
+      icon: 'warning',
+      title: 'Access Denied',
+      text: 'Admin privileges required.',
+      showConfirmButton: false,
+      timer: 2000
+    }).then(() => {
+      window.location.href = 'loginregister.html';
+    });
     return;
   }
 
+
+  const adminToken = authToken;
   const url = 'http://localhost:4000';
 
   // Initialize variables
